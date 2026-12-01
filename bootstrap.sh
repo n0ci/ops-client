@@ -6,7 +6,7 @@
 # Copy the "ops bootstrap" note from iCloud Passwords to the clipboard first (macOS).
 set -eu
 
-OPS_VERSION="${OPS_VERSION:-0.3.2}" # pinned release; bump deliberately
+OPS_VERSION="${OPS_VERSION:-0.4.0}" # pinned release; bump deliberately
 BASE="https://github.com/n0ci/ops-client/releases/download/v${OPS_VERSION}"
 BIN_DIR="${HOME}/.local/bin"
 
