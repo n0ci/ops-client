@@ -116,10 +116,10 @@ func (o *Ops) MCPServer(version string) *mcp.Server {
 			}),
 		},
 		{
-			Name: "ops_host", Description: "Host diagnostics (status, ps, df, journal, logs, errors), or exec: run a bash script as root on the host (admin, logged).",
+			Name: "ops_host", Description: "Host diagnostics (status, ps, df, journal, logs, errors); exec: run a bash script as root on the host (admin, logged). Out-of-band recovery when the host or its agent is unresponsive (admin, logged): console (serial console capture), reboot (target soft|hard), rescue-attach / rescue-restore (move the boot volume to the other host and back; see platform-control docs/RECOVERY.md).",
 			InputSchema: schema([]string{"app", "command"}, map[string]map[string]any{
-				"app": appProp, "command": {"type": "string", "enum": []string{"status", "ps", "df", "journal", "logs", "errors", "exec"}},
-				"target": str("service/unit name (optional)"), "since": str("e.g. 30m (default 30m)"),
+				"app": appProp, "command": {"type": "string", "enum": []string{"status", "ps", "df", "journal", "logs", "errors", "exec", "console", "reboot", "rescue-attach", "rescue-restore"}},
+				"target": str("service/unit name (optional); reboot: soft (default) or hard"), "since": str("e.g. 30m (default 30m)"),
 				"script": str("exec only: bash script run as root"),
 			}),
 			Handler: run(func(ctx context.Context, sb *strings.Builder, a map[string]any) error {

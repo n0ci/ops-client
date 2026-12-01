@@ -38,6 +38,8 @@ ops deploy <app> [revision] [--wait] ops rollback <app> [--wait]
 ops logs <app> [service] [--since 30m]
 ops host <app> <status|ps|df|journal|errors> [target] [--since 30m]
 ops host <app> exec <file|->         (bash script as root on the host)
+ops host <app> console | reboot [soft|hard] | rescue-attach | rescue-restore
+                                     (out-of-band recovery, admin; see platform-control docs/RECOVERY.md)
 ops run <run-id|url>                 ops mcp
 ```
 

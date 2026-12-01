@@ -28,7 +28,7 @@ func TestValidation(t *testing.T) {
 		ValidRevision(""), ValidRevision(sha), ValidSHA(sha),
 		ValidTarget(""), ValidTarget("caddy.service"), ValidTarget("app@1_x-y"),
 		ValidSince("30m"), ValidSince("999d"), ValidSince("5s"),
-		ValidHostCommand("journal"), ValidRequestID(NewRequestID()),
+		ValidHostCommand("journal"), ValidHostCommand("reboot"), ValidHostCommand("rescue-restore"), ValidRequestID(NewRequestID()),
 	}
 	for i, err := range ok {
 		if err != nil {

@@ -6,7 +6,9 @@ permissions:
   contents: read
 jobs:
   release:
-    runs-on: ubuntu-24.04
+    # Self-hosted runner on the owner's Mac (repo variable CI_RUNNER=local);
+    # unset CI_RUNNER to go back to GitHub-hosted.
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 15
     permissions:
       contents: write      # create the release

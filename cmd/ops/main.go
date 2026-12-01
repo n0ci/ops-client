@@ -55,6 +55,9 @@ Executor (platform-control workflows; prints "Run: <url>" first):
   ops logs <app> [service] [--since 30m]
   ops host <app> <status|ps|df|journal|errors> [target] [--since 30m]
   ops host <app> exec <file|->   run a bash script as root on the host (admin)
+  ops host <app> <console|reboot [soft|hard]|rescue-attach|rescue-restore>
+                                 out-of-band recovery via the OCI API (admin, logged;
+                                 see platform-control docs/RECOVERY.md)
   ops run <run-id|url>           reattach to a run and print its results
   ops status                     recent runs + app health + stuck CI queues
   ops mcp                        MCP stdio server exposing the commands as tools
@@ -256,7 +259,7 @@ var arity = map[string]struct {
 	"deploy":   {1, 2, "deploy <app> [revision] [--wait]"},
 	"rollback": {1, 1, "rollback <app> [--wait]"},
 	"logs":     {1, 2, "logs <app> [service] [--since 30m]"},
-	"host":     {2, 3, "host <app> <status|ps|df|journal|errors> [target] | host <app> exec <file|->"},
+	"host":     {2, 3, "host <app> <status|ps|df|journal|errors|console|reboot|rescue-attach|rescue-restore> [target] | host <app> exec <file|->"},
 	"run":      {1, 1, "run <run-id|url> [--timeout 45m]"},
 	"status":   {0, 0, "status"},
 	"mcp":      {0, 0, "mcp"},
